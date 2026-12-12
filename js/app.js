@@ -15,7 +15,7 @@ const mine = (l) => me.open || (l.free && me.user);
 const find = (id) => { for (const m of data.modules) { const k = m.lessons.findIndex((l) => l.id === id); if (k >= 0) return { m, k, l: m.lessons[k] }; } return null; };
 function drawMe() {
   const b = $('#me'); b.hidden = false; b.classList.toggle('in', !!me.user);
-  b.innerHTML = me.user ? esc((me.user.name || me.user.email)[0].toUpperCase()) : `${MAN}Кіру`; $('#room').hidden = !me.admin; if (me.user) b.setAttribute('aria-label', 'Аккаунт'); else b.removeAttribute('aria-label');
+  b.innerHTML = me.user ? esc((me.user.name || me.user.email)[0].toUpperCase()) : `${MAN}Кіру`; if (me.user) b.setAttribute('aria-label', 'Аккаунт'); else b.removeAttribute('aria-label');
 }
 const phone = () => (data.site.phone || '').replace(/\D/g, '');
 function drawSite() {
@@ -46,10 +46,9 @@ const tile = (m) => `<li><a href="#/m/${m.id}"><i style="background-image:url('$
 const tiles = () => (data.modules.length ? `<ol class="tiles${data.modules.length % 4 ? '' : ' four'}">${data.modules.map(tile).join('')}</ol>` : `<section class="box">${none('Модуль әлі қосылмаған', 'Мұғалім модуль қосқанда, осы жерде шығады.')}</section>`);
 const head = (t) => { $('#head').innerHTML = t; };
 
-// Мәзірдің төменіндегі карточка: кірмеген, күтіп тұрған, курсы ашық адам мен мұғалімге әртүрлі
+// Мәзірдің төменіндегі карточка: кірмеген, күтіп тұрған және курсы ашық адамға әртүрлі
 function drawDeal() {
-  const w = me.admin ? { h: 'Мұғалім бөлмесі', p: 'Модуль мен сабақ қосып, оқушыларға курс ашасың.', b: '<a class="gold" href="admin.html">Бөлмеге кіру</a>' }
-    : me.open ? { h: 'Курс саған ашық', p: 'Барлық модуль мен сабақты көре аласың.', b: '<a class="gold" href="#/lessons">Сабақтарға өту</a>' }
+  const w = me.open || me.admin ? { h: 'Курс саған ашық', p: 'Барлық модуль мен сабақты көре аласың.', b: '<a class="gold" href="#/lessons">Сабақтарға өту</a>' }
     : me.user ? waiting() : { h: 'Толық курс', p: 'Барлық модуль мен сабаққа қол жеткіз.', b: '<button class="gold" data-in>Курсқа жазылу</button>' };
   $('#deal').innerHTML = `${CROWN}<h2>${w.h}</h2><p>${w.p}</p>${w.b.replace('class="go"', 'class="gold"')}`;
 }
@@ -82,7 +81,7 @@ function drawSaved() {
 function drawModule(m) {
   head(`<a class="back" href="#/">${BACK}Басты бет</a>`);
   view.innerHTML = `<section class="hero low"><img src="${cover(m)}" alt=""><p class="tag-line"><b>${BOOK}${data.modules.indexOf(m) + 1}-модуль</b></p><h1>${esc(m.title)}</h1>${m.text ? `<p class="text">${esc(m.text)}</p>` : ''}<p class="meta">${facts(m)}</p></section>
-  <section class="box">${m.lessons.length ? rows(m.lessons) : none('Сабақ әлі қосылмаған', me.admin ? 'Мұғалім бөлмесінен қосқан видеосабағың осы жерде шығады.' : 'Мұғалім видеосабақ қосқанда, осы жерде шығады.')}</section>`;
+  <section class="box">${m.lessons.length ? rows(m.lessons) : none('Сабақ әлі қосылмаған', 'Мұғалім видеосабақ қосқанда, осы жерде шығады.')}</section>`;
 }
 async function drawLesson({ m, k, l }, v) {
   const prev = m.lessons[k - 1], next = m.lessons[k + 1]; head(`<a class="back" href="#/m/${m.id}">${BACK}${esc(m.title)}</a>`);

@@ -40,8 +40,8 @@ function codeStep() {
 const send = async () => { must(await sb.auth.signInWithOtp({ email: to, options: { shouldCreateUser: true } })); sentAt = Date.now(); };
 
 export function account(me) {
-  show(`<h2 id="doorTitle">${esc(me.user.name || 'Сенің аккаунтың')}</h2><p>${esc(me.user.email)}</p><p>${me.admin ? 'Сен мұғалім ретінде кірдің.' : me.open ? 'Курс саған ашық.' : 'Курс саған әлі ашылмаған.'}</p>
-  ${me.admin ? '<a class="go" href="admin.html">Мұғалім бөлмесі</a>' : ''}<button class="text" data-d="out">Аккаунттан шығу</button>`);
+  show(`<h2 id="doorTitle">${esc(me.user.name || 'Сенің аккаунтың')}</h2><p>${esc(me.user.email)}</p><p>${me.open || me.admin ? 'Курс саған ашық.' : 'Курс саған әлі ашылмаған.'}</p>
+  <button class="text" data-d="out">Аккаунттан шығу</button>`);
 }
 const act = {
   close: () => box.close(), back: () => signIn(),
