@@ -1,5 +1,5 @@
 // Курстың мазмұны мен кірген адам туралы мәлімет. Бәрі Supabase-те (серверде) тұрады.
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { createClient } from './lib/supabase.js';
 import { config } from './config.js';
 
 export const sb = createClient(config.url, config.key, { auth: { flowType: 'pkce' } });

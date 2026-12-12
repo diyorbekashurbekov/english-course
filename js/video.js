@@ -11,7 +11,7 @@ async function call(body) {
   return data;
 }
 
-const hlsLib = () => import('https://cdn.jsdelivr.net/npm/hls.js@1/+esm');
+const hlsLib = () => import('./lib/hls.js');
 export async function playUrl(lesson) {
   hlsLib().catch(() => {}); // ойнатқыш пен сілтеме қатар жүктеледі, видео тезірек ашылады
   return (await call({ action: 'play', lesson })).url;
@@ -54,7 +54,7 @@ export const erase = (guid) => call({ action: 'remove', guid });
 // Мұғалімнің файлы Bunny-ге тікелей, бөліктеп жүктеледі. Интернет үзілсе, өзі жалғастырады.
 export async function upload(lesson, title, file, onProgress) {
   const s = await call({ action: 'upload', title });
-  const { Upload } = await import('https://cdn.jsdelivr.net/npm/tus-js-client@4/+esm');
+  const { Upload } = await import('./lib/tus.js');
   try {
     await new Promise((ok, no) => new Upload(file, {
       endpoint: 'https://video.bunnycdn.com/tusupload', retryDelays: [0, 3000, 5000, 10000, 20000, 60000, 60000], chunkSize: 50 * 1024 * 1024,

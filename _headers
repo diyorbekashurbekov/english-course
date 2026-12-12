@@ -1,6 +1,6 @@
 # Қауіпсіздік тақырыптары (headers), Netlify осы файлды өзі оқиды.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://dxcheuxwcfxzsbllajmp.supabase.co https://*.b-cdn.net; media-src 'self' blob: https://*.b-cdn.net; connect-src 'self' https://dxcheuxwcfxzsbllajmp.supabase.co wss://dxcheuxwcfxzsbllajmp.supabase.co https://*.b-cdn.net https://video.bunnycdn.com https://cdn.jsdelivr.net; worker-src 'self' blob:; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://dxcheuxwcfxzsbllajmp.supabase.co https://*.b-cdn.net; media-src 'self' blob: https://*.b-cdn.net; connect-src 'self' https://dxcheuxwcfxzsbllajmp.supabase.co wss://dxcheuxwcfxzsbllajmp.supabase.co https://*.b-cdn.net https://video.bunnycdn.com; worker-src 'self' blob:; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
