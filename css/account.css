@@ -1,0 +1,33 @@
+/* Кіру терезесі: сайтта ашылатын ақ терезе */
+.door { margin: auto; width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 24px); overflow: auto; border: 0; border-radius: 24px; background: #fff; color: var(--ink); padding: 34px 32px 26px; font: 400 16px/1.5 var(--body); }
+.door::backdrop { background: rgb(0 0 0 / .4); }
+.door[open] { animation: door .35s cubic-bezier(.2, .8, .2, 1); }
+@keyframes door { from { opacity: 0; transform: translateY(24px); } }
+.door h2 { font: 700 31px/1.12 var(--big); color: var(--bg); margin: 0 40px 20px 0; overflow-wrap: anywhere; letter-spacing: -.02em; }
+.door p { margin: 0 0 16px; color: var(--soft); overflow-wrap: anywhere; }
+.door b { color: var(--ink); }
+.door button, .door .go { font: inherit; font-weight: 600; cursor: pointer; border: 0; min-height: 54px; border-radius: 14px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none; transition: background .2s; }
+.door .go { background: var(--blue); color: #fff; }
+.door .go:hover { background: var(--hover); color: #fff; }
+.door button:disabled { opacity: .5; cursor: default; }
+.door .google { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px #D3D9D4; }
+.door .google:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+.door .text { background: none; color: var(--ink); min-height: 44px; font-weight: 600; font-size: 17px; }
+.door .text:hover { text-decoration: underline; text-underline-offset: 4px; }
+.door .shut { position: absolute; right: 14px; top: 14px; width: 44px; min-height: 44px; background: none; color: var(--ink); }
+.door .shut:hover { background: var(--page); }
+.door .shut svg { width: 22px; flex: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.door .or { margin: 14px 0; color: var(--soft); text-align: center; }
+.door form { display: grid; gap: 10px; margin: 0; }
+.door label { font-weight: 600; margin: 0; }
+.door input { font: inherit; width: 100%; min-height: 54px; margin: 0; padding: 0 16px; border: 2px solid #D3D9D4; border-radius: 14px; color: var(--ink); background: #fff; }
+.door input::placeholder { color: #75757B; }
+.door input:focus { border-color: var(--blue); outline: none; }
+.door .code { font-size: 32px; font-weight: 700; letter-spacing: .28em; text-align: center; font-variant-numeric: tabular-nums; }
+.door .row { display: flex; margin-top: 8px; gap: 4px; }
+.door .fine { font-size: 15px; margin: 16px 0 0; }
+.door .fine a { text-decoration: underline; color: inherit; }
+.door .oops { color: #A32015; margin: 14px 0 0; font-weight: 600; }
+.door :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 480px) { .door { padding: 26px 20px 20px; } .door h2 { font-size: 27px; } }
+@media (prefers-reduced-motion: reduce) { .door[open] { animation: none; } }

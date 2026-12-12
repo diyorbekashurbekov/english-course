@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Мұғалім бөлмесі</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Onest:wght@600..800&display=swap">
+<link rel="stylesheet" href="css/tones.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/account.css">
+</head>
+<body class="closed">
+<aside>
+  <h1>Мұғалім бөлмесі</h1>
+  <button class="plain" data-a="open" data-id="people">Оқушылар<i id="wait" hidden></i></button>
+  <ol id="list"></ol>
+  <button class="add" data-a="addModule">Модуль қосу</button>
+  <button class="plain" data-a="open" data-id="site">Сайт мәліметтері</button>
+  <a class="plain" href="./" target="_blank">Сайтты ашу</a>
+  <button class="plain" data-a="me" id="mine"></button>
+</aside>
+<main id="main"></main>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
